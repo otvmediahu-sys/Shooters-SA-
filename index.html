@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BriteStream SaaS</title>
+<style>
+body {margin:0;font-family:Arial;background:#0a0a0a;color:#fff}
+header {background:#c40000;padding:15px;text-align:center;font-size:24px;font-weight:bold}
+.container {padding:20px}
+.video-card {background:#1a1a1a;padding:10px;border-radius:10px;margin-bottom:15px}
+button {background:#c40000;color:#fff;border:none;padding:10px;border-radius:5px;cursor:pointer}
+input {padding:10px;margin:5px;width:90%}
+.dashboard {display:none}
+.login {text-align:center;margin-top:50px}
+</style>
+</head>
+<body>
+<header>BriteStream SaaS Platform</header><div class="login" id="login">
+<h2>Login</h2>
+<input type="text" placeholder="Username" id="user"><br>
+<input type="password" placeholder="Password" id="pass"><br>
+<button onclick="login()">Login</button>
+</div><div class="dashboard" id="dashboard">
+<div class="container">
+<h2>Streaming Dashboard</h2>
+<button onclick="logout()">Logout</button><h3>Upload Video</h3>
+<input type="text" id="title" placeholder="Video Title">
+<input type="text" id="url" placeholder="Video URL (YouTube embed link)">
+<button onclick="addVideo()">Add Video</button><h3>Videos</h3>
+<div id="videos"></div>
+</div>
+</div><script>
+function login(){
+let u=document.getElementById('user').value;
+let p=document.getElementById('pass').value;
+if(u==='admin' && p==='1234'){
+document.getElementById('login').style.display='none';
+document.getElementById('dashboard').style.display='block';
+}else{alert('Invalid Login');}
+}
+
+function logout(){
+location.reload();
+}
+
+function addVideo(){
+let title=document.getElementById('title').value;
+let url=document.getElementById('url').value;
+
+let videoHTML=`
+<div class="video-card">
+<h4>${title}</h4>
+<iframe width="100%" height="200" src="${url}" frameborder="0" allowfullscreen></iframe>
+</div>`;
+
+document.getElementById('videos').innerHTML += videoHTML;
+}
+</script></body>
+  </html>
