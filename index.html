@@ -16,6 +16,119 @@ button{padding:10px;background:#b30000;color:#fff;border:none;cursor:pointer;mar
 .lock{position:absolute;top:8px;right:8px;background:#ffcc00;color:#000;padding:3px 6px;font-size:10px;border-radius:5px}
 .hidden{display:none}
 .badge{background:#00c853;padding:3px 6px;font-size:10px;border-radius:5px}
+.topbar{display:flex;justify-content:space-between;align-items:center}/* MODAL PLAYER */ .modal{ display:none; position:fixed; top:0;left:0; width:100%;height:100%; background:rgba(0,0,0,0.9); justify-content:center; align-items:center; flex-direction:column; } .modal-content{ width:90%;max-width:800px; } .close{ background:#ff0000; padding:8px; margin-bottom:10px; cursor:pointer; } </style>
+
+</head>
+<body><header>StreamFlix SaaS Platform</header><div class="login" id="loginBox">
+<h2>Login</h2>
+<input id="user" placeholder="Username" />
+<input id="pass" type="password" placeholder="Password" />
+<button onclick="login()">Login</button>
+</div><div class="container hidden" id="app"><div class="topbar">
+<h3>Browse Movies</h3>
+<div>
+<span id="status" class="badge">FREE</span>
+<button onclick="subscribe()">Upgrade</button>
+</div>
+</div><div class="grid" id="grid"></div></div><!-- MODAL PLAYER --><div class="modal" id="modal">
+<div class="close" onclick="closeModal()">Close ✖</div>
+<div class="modal-content">
+<iframe id="player" width="100%" height="450" frameborder="0" allowfullscreen></iframe>
+</div>
+</div><script>
+let isSubscribed=false;
+
+const movies = Array.from({length:30}, (_,i)=>{
+let id=i+1;
+let premium=id>20;
+
+// demo video pool (replace with your own legal content)
+let videos=[
+"dQw4w9WgXcQ",
+"3JZ_D3ELwOQ",
+"L_jWHffIx5E",
+"kJQP7kiw5Fk",
+"hY7m5jjJ9mM"
+];
+
+return {
+name: premium ? `Premium Movie ${id}` : `Free Movie ${id}`,
+premium: premium,
+videoId: videos[i % videos.length]
+}
+});
+
+function login(){
+let u=document.getElementById('user').value;
+let p=document.getElementById('pass').value;
+if(u && p){
+document.getElementById('loginBox').style.display='none';
+document.getElementById('app').classList.remove('hidden');
+render();
+}
+}
+
+function subscribe(){
+isSubscribed=true;
+document.getElementById('status').innerText='PREMIUM';
+document.getElementById('status').style.background='#00c853';
+render();
+}
+
+function render(){
+let grid=document.getElementById('grid');
+grid.innerHTML='';
+
+movies.forEach((m,index)=>{
+let locked=m.premium && !isSubscribed;
+
+grid.innerHTML+=`
+<div class='card' onclick='openMovie(${index})'>
+${locked?"<div class='lock'>LOCKED</div>":""}
+<h4>${m.name}</h4>
+<p>${locked?"Subscribe to watch":"Click to play"}</p>
+</div>
+`;
+});
+}
+
+function openMovie(index){
+let m=movies[index];
+let locked=m.premium && !isSubscribed;
+
+if(locked){
+alert('This content is locked. Please subscribe.');
+return;
+}
+
+document.getElementById('modal').style.display='flex';
+document.getElementById('player').src=`https://www.youtube.com/embed/${m.videoId}`;
+}
+
+function closeModal(){
+document.getElementById('modal').style.display='none';
+document.getElementById('player').src='';
+}
+</script></body>
+</html>
+<!DOCTYPE html><html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StreamFlix SaaS</title>
+<style>
+body{margin:0;font-family:Arial;background:#000;color:#fff}
+header{background:#b30000;padding:15px;text-align:center;font-size:22px;font-weight:bold}
+.container{padding:20px}
+.login{max-width:300px;margin:80px auto;text-align:center}
+input{width:90%;padding:10px;margin:5px}
+button{padding:10px;background:#b30000;color:#fff;border:none;cursor:pointer;margin-top:10px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:15px}
+.card{background:#1a1a1a;padding:10px;border-radius:10px;position:relative;cursor:pointer}
+.card h4{font-size:14px}
+.lock{position:absolute;top:8px;right:8px;background:#ffcc00;color:#000;padding:3px 6px;font-size:10px;border-radius:5px}
+.hidden{display:none}
+.badge{background:#00c853;padding:3px 6px;font-size:10px;border-radius:5px}
 .topbar{display:flex;justify-content:space-between;align-items:center}
 </style>
 </head>
